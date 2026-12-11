@@ -5,8 +5,8 @@
   </picture>
   <br/>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/supabase-banner-dark.svg" />
-    <img src="./assets/supabase-banner-light.svg" alt="Supabase cloud workspace" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TabularisDB/supabase-plugin/main/assets/supabase-banner-dark.svg" />
+    <img src="https://raw.githubusercontent.com/TabularisDB/supabase-plugin/main/assets/supabase-banner-light.svg" alt="Supabase cloud workspace" width="600" />
   </picture>
 </div>
 
@@ -20,8 +20,9 @@ A [Supabase](https://supabase.com/) cloud workspace in development for
 [Tabularis](https://github.com/TabularisDB/tabularis), the open-source database client.
 
 > **Development status:** Preview. You can connect a Supabase account, import a project
-> as a PostgreSQL connection and browse its services read-only. The plugin has not been
-> qualified against live projects yet. See the [implementation plan](docs/IMPLEMENTATION_PLAN.md).
+> as a PostgreSQL connection and browse its services read-only. Tested end to end against
+> a live Supabase project; see the [implementation plan](docs/IMPLEMENTATION_PLAN.md)
+> for what comes next.
 
 ## Table of Contents
 

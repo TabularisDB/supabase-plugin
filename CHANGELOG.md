@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-12-11
+
+- Use the Supabase mark for the plugin icon, the README banners and the plugin UI, so
+  the plugin is recognisable in the registry and the connection picker.
+- Use absolute banner URLs in the README so the registry renders them.
+
 ## 0.1.0 - 2026-12-11
 
 - Connect a Supabase account with a personal access token, then import a project as a
