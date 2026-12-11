@@ -28,6 +28,8 @@ a local PostgreSQL server. Endpoints marked *beta* or *experimental* in the
 
 ## 1. Connect an account and import a project
 
+> **Status:** implemented; needs a live import against a real project.
+
 - Store a Supabase personal access token (`sbp_…`) as the account credential.
 - List organizations (`GET /v1/organizations`) and projects (`GET /v1/projects`), with
   status and region.
@@ -47,6 +49,8 @@ paused projects, missing pooler configuration) and a live import of a test proje
 
 ## 2. Reach SQL parity with the Neon runtime
 
+> **Status:** runtime ported and tested against PostgreSQL 17; Supabase-specific checks pending.
+
 Reuse the tested PostgreSQL runtime: databases, schemas, tables, columns, indexes,
 foreign keys, views, routines, cursor-based paging with byte limits, row edits that
 bind values and quote identifiers, and Visual EXPLAIN. Check Supabase-specific
@@ -55,6 +59,8 @@ behaviour: internal schemas (`auth`, `storage`, `realtime`, `extensions`, `graph
 not own, and statement timeouts configured on the project.
 
 ## 3. Read-only service panels
+
+> **Status:** implemented; needs live verification of each Management API response.
 
 Explorer rows open editor tabs for:
 

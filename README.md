@@ -19,14 +19,15 @@
 A [Supabase](https://supabase.com/) cloud workspace in development for
 [Tabularis](https://github.com/TabularisDB/tabularis), the open-source database client.
 
-> **Development status:** The runtime scaffold handles plugin startup and shutdown.
-> The first milestone connects a Supabase account and imports a project as a
-> PostgreSQL connection. See the [implementation plan](docs/IMPLEMENTATION_PLAN.md).
+> **Development status:** Preview. You can connect a Supabase account, import a project
+> as a PostgreSQL connection and browse its services read-only. The plugin has not been
+> qualified against live projects yet. See the [implementation plan](docs/IMPLEMENTATION_PLAN.md).
 
 ## Table of Contents
 
 - [Features](#features)
 - [Connection Configuration](#connection-configuration)
+- [Security](#security)
 - [Installation](#installation)
 - [How It Works](#how-it-works)
 - [Supported Operations](#supported-operations)
@@ -37,22 +38,63 @@ A [Supabase](https://supabase.com/) cloud workspace in development for
 
 ## Features
 
-The first release targets three workflows:
+- **Account sign-in and project import.** Connect a Supabase account with a personal
+  access token, pick an organization and project, and import it as a Tabularis
+  connection without copying connection strings by hand. The password is checked
+  before the connection is saved.
+- **PostgreSQL.** Browse schemas, tables, views and routines, run SQL in the editor and
+  notebooks with server-side paging, edit rows and use Visual EXPLAIN.
+- **Project services in the Explorer.** Each row opens an editor tab:
 
-- Connect a Supabase account, then import a project as a Tabularis connection without
-  copying connection strings by hand.
-- Browse the project's schemas and run SQL in the editor and notebooks, with paging
-  and Visual EXPLAIN.
-- Open the project's services from the Explorer: overview and health, branches,
-  Edge Functions, Storage buckets and advisors.
+  | Service | What it shows |
+  | --- | --- |
+  | Overview | Project status, region, Postgres version, live service health and the connected user. |
+  | Branches | Preview and persistent branches, with their Git branch and pull request. |
+  | Edge Functions | Deployed functions with status, version and JWT verification. |
+  | Storage | Buckets and whether they are public. |
+  | Advisors | Security and performance findings from the database linter. |
+
+  Every tab links to the matching page of the Supabase dashboard. This release only
+  reads: it never creates, deploys, pauses or deletes anything.
 
 ## Connection Configuration
 
-Connection handling is planned. Imported connections will use the project's
-**Session pooler** by default, which works over IPv4 and supports the prepared
-statements that result paging uses. The direct connection is available for projects
-with IPv6 connectivity or the IPv4 add-on. TLS is always verified against the
-Supabase Root 2021 CA bundled in [`certs/`](certs/).
+1. In Tabularis, add a connection and choose **Supabase**, or open
+   **Settings › Plugins › Supabase › Connect Supabase**.
+2. Paste a [personal access token](https://supabase.com/dashboard/account/tokens)
+   (`sbp_…`). Tabularis keeps it in the system keychain.
+3. Choose the organization and project, then the connection type:
+
+   | Connection | Endpoint | When to use it |
+   | --- | --- | --- |
+   | Session pooler (default) | `aws-…pooler.supabase.com:5432`, user `postgres.<ref>` | Works on IPv4 networks and supports every editor feature. |
+   | Direct connection | `db.<ref>.supabase.co:5432`, user `postgres` | Needs IPv6 connectivity or the IPv4 add-on. |
+
+   The transaction pooler (port 6543) is not offered: it does not keep a session
+   between statements, which breaks the cursors and prepared statements that result
+   paging uses.
+4. Enter the database password. The Management API does not expose it; you can reset
+   it under **Project Settings › Database** in the dashboard. Tabularis tests the
+   login, then saves the connection with the password in the keychain.
+
+The connection stores the project reference, name and organization next to its
+credentials, so the service tabs know which project to manage. Service tabs use the
+account token; SQL uses only the saved connection's own user and password.
+
+## Security
+
+- **TLS is always verified.** Supabase signs its pooler and database certificates with
+  its own root CA. The plugin bundles the public
+  [Supabase Root 2021 CA](certs/supabase-root-2021-ca.crt), checks its pinned SHA-256
+  fingerprint at startup and adds it to the system roots. Host names are verified;
+  certificate verification is never turned off.
+- **Credentials stay in the host.** The account token and database passwords live in
+  the system keychain. The UI hands them to Tabularis and cannot read them back. The
+  runtime receives the token only for account requests and never copies it into a
+  connection.
+- **Errors do not echo secrets.** Management API errors use fixed messages, and the
+  runtime removes connection URIs, access tokens, API keys and JWTs from any error it
+  returns.
 
 ## Installation
 
@@ -73,11 +115,16 @@ that cloud plugins use.
 
 ## Supported Operations
 
-| Method | Current behavior |
+| Group | Methods |
 | --- | --- |
-| `initialize`, `ping` | Acknowledge the request with a null result. |
-| `test_connection` | Return error `-32000` explaining that connectivity is planned. |
-| Other methods, including `execute_query` | Return JSON-RPC error `-32601` (method not found). |
+| Lifecycle | `initialize`, `ping` |
+| Metadata | `test_connection`, `get_databases`, `get_schemas`, `get_tables`, `get_columns`, `get_indexes`, `get_foreign_keys`, `get_views`, `get_view_definition`, `get_view_columns`, `get_routines`, `get_routine_parameters`, `get_routine_definition`, `get_schema_snapshot`, `get_all_columns_batch`, `get_all_foreign_keys_batch` |
+| Queries and rows | `execute_query` (cursor paging, 10,000-row and 8 MiB limits), `explain_query`, `insert_record`, `update_record`, `delete_record` |
+| Account extension | `account_projects`, `account_project`, `account_import` (host import only), `account_overview`, `account_branches`, `account_functions`, `account_buckets`, `account_advisors` |
+| Connection extension | `supabase_context`, `supabase_status` |
+
+Other methods, including DDL generation, return JSON-RPC error `-32601`. Statements time
+out after 30 seconds.
 
 ## Building from Source
 
@@ -85,11 +132,13 @@ With Node.js 22+ and pnpm 10 installed, run from the repository root:
 
 ```sh
 pnpm install
+pnpm --dir ui install
 pnpm build
 ```
 
-The runtime is written to `dist/driver.js`. To install the build into your local
-Tabularis plugin directory, run `pnpm install:dev` and restart Tabularis.
+The runtime is written to `dist/driver.js` and the UI bundles to `ui/dist/`. To install
+the build into your local Tabularis plugin directory, run `pnpm install:dev` and
+restart Tabularis. `pnpm package` writes the release archive for the current platform.
 
 ## Development
 
@@ -97,9 +146,18 @@ Tabularis plugin directory, run `pnpm install:dev` and restart Tabularis.
 
 ```sh
 pnpm build
-pnpm test
+pnpm test            # runtime: protocol, account, extension scope, TLS, SQL paging
+pnpm test:ui         # UI helpers and locale coverage
+pnpm typecheck:ui
 pnpm format:check
 ```
+
+Two opt-in tests use the network:
+
+- `SQL_PAGINATION_TEST_URL=postgresql://…` runs the paging tests against a real
+  PostgreSQL server. CI uses a `postgres:17` service.
+- `SUPABASE_LIVE_TLS=1` completes a TLS handshake with a Supabase pooler and verifies
+  its certificate with the bundled CA. It needs no credentials.
 
 ### Manual JSON-RPC test
 
@@ -115,6 +173,9 @@ Open a focused PR against `main` with a Conventional Commits title such as
 `feat(account): import a project through the session pooler`. Describe how to verify
 the change and which Supabase resources it needs. Never commit access tokens,
 database passwords or API keys, including in test fixtures.
+
+Translations live in `locales/` (English and Italian). Add every new key to each
+file; `pnpm test:ui` fails when a key is missing.
 
 For a release, align the versions in `package.json` and `.tabularium` and add a
 versioned changelog entry. Pushing a matching `v*` tag builds the platform archives

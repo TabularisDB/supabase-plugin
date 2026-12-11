@@ -3,10 +3,18 @@
   "id": "supabase",
   "name": "Supabase",
   "version": "0.1.0",
-  "description": "Development scaffold for the Supabase cloud workspace: account sign-in, project import and PostgreSQL access are planned.",
+  "description": "Supabase workspace: sign in, import projects through the Session pooler, and browse PostgreSQL, service health, branches, Edge Functions, Storage buckets and advisors.",
   "category": "database",
   "kind": "cloud",
-  "tags": ["supabase", "postgresql", "cloud", "serverless", "preview"],
+  "tags": [
+    "supabase",
+    "postgresql",
+    "cloud",
+    "serverless",
+    "edge-functions",
+    "storage",
+    "preview"
+  ],
   "license": "Apache-2.0",
   "readme": "README.md",
   "homepage": "https://github.com/TabularisDB/supabase-plugin",
@@ -18,15 +26,17 @@
   "color": "#3ECF8E",
   "min_runtime_version": "0.33.0",
   "engine": "supabase",
-  "paradigms": ["relational"],
+  "paradigms": [
+    "relational"
+  ],
   "default_port": 5432,
   "default_username": "postgres",
   "interpreter": "node",
   "executable": "dist/driver.js",
   "capabilities": {
-    "schemas": false,
-    "views": false,
-    "routines": false,
+    "schemas": true,
+    "views": true,
+    "routines": true,
     "file_based": false,
     "folder_based": false,
     "connection_string": false,
@@ -34,8 +44,94 @@
     "alter_column": false,
     "create_foreign_keys": false,
     "manage_tables": false,
-    "readonly": true,
-    "identifier_quote": "\""
+    "readonly": false,
+    "identifier_quote": "\"",
+    "sql_dialect": "postgres",
+    "explain": true
   },
-  "data_types": []
+  "data_types": [
+    {
+      "name": "INTEGER",
+      "category": "numeric",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "BIGINT",
+      "category": "numeric",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "NUMERIC",
+      "category": "numeric",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "TEXT",
+      "category": "string",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "BOOLEAN",
+      "category": "other",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "UUID",
+      "category": "string",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "TIMESTAMPTZ",
+      "category": "date",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "JSONB",
+      "category": "json",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "BYTEA",
+      "category": "binary",
+      "requires_length": false,
+      "requires_precision": false
+    }
+  ],
+  "ui_extensions": [
+    {
+      "slot": "connection-modal.setup",
+      "module": "ui/dist/index.js",
+      "driver": "supabase",
+      "order": 30,
+      "api_version": "0.4.1"
+    },
+    {
+      "slot": "explorer.services",
+      "module": "ui/dist/index.js",
+      "driver": "supabase",
+      "order": 30,
+      "api_version": "0.4.1"
+    },
+    {
+      "slot": "settings.plugin.actions",
+      "module": "ui/dist/index.js",
+      "order": 30,
+      "api_version": "0.4.1"
+    },
+    {
+      "slot": "editor.workspace.content",
+      "module": "ui/dist/workspace.js",
+      "driver": "supabase",
+      "order": 30,
+      "api_version": "0.4.1"
+    }
+  ]
 }

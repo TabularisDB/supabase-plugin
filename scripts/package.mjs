@@ -30,6 +30,8 @@ const stage = await mkdtemp(join(root, '.package-'));
 try {
     for (const file of packagedFiles)
         await cp(join(root, file), join(temp, file), {recursive: true});
+    // Only the built UI bundles ship; the UI sources and their dependencies stay behind.
+    await cp(join(root, 'ui', 'dist'), join(temp, 'ui', 'dist'), {recursive: true});
     const pnpm = process.env.npm_execpath;
     if (!pnpm) throw new Error('Run packaging through `pnpm package`');
     const script = /\.[cm]?js$/i.test(pnpm);

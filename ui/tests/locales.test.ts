@@ -1,0 +1,71 @@
+import {readFileSync, readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {describe, expect, it} from 'vitest';
+import {serviceIds} from '../src/services';
+
+const root = new URL('../', import.meta.url).pathname;
+const locales = Object.fromEntries(
+    ['en', 'it'].map((name) => [
+        name,
+        JSON.parse(readFileSync(join(root, `../locales/${name}.json`), 'utf8')) as Record<
+            string,
+            unknown
+        >,
+    ]),
+);
+
+function flatten(value: unknown, prefix = ''): string[] {
+    if (!value || typeof value !== 'object') return [prefix.slice(0, -1)];
+    return Object.entries(value).flatMap(([key, entry]) => flatten(entry, `${prefix}${key}.`));
+}
+
+function sources(directory: string): string[] {
+    return readdirSync(directory, {withFileTypes: true}).flatMap((entry) =>
+        entry.isDirectory()
+            ? sources(join(directory, entry.name))
+            : /\.tsx?$/.test(entry.name)
+              ? [readFileSync(join(directory, entry.name), 'utf8')]
+              : [],
+    );
+}
+
+describe('locales', () => {
+    const english = new Set(flatten(locales.en));
+
+    it('translate the same keys in every language', () => {
+        expect(flatten(locales.it).sort()).toEqual([...english].sort());
+    });
+
+    it('define every literal and generated key used by the UI', () => {
+        const literal = sources(join(root, 'src')).flatMap((code) =>
+            [...code.matchAll(/\bt\(\s*'([^']+)'/g)].map((match) => match[1]),
+        );
+        const generated = [
+            ...serviceIds.map((id) => `services.${id}`),
+            ...['session', 'direct'].flatMap((mode) => [
+                `account.mode.${mode}`,
+                `account.mode.${mode}Hint`,
+            ]),
+            ...['empty', 'apiKey', 'format'].map((issue) => `account.token.${issue}`),
+            ...['security', 'performance'].map((kind) => `advisors.${kind}`),
+            ...['db', 'pooler', 'auth', 'rest', 'realtime', 'storage'].map(
+                (name) => `overview.services.${name}`,
+            ),
+            ...[
+                'name',
+                'status',
+                'isDefault',
+                'persistent',
+                'gitBranch',
+                'pullRequest',
+                'updatedAt',
+            ].map((column) => `branches.columns.${column}`),
+            ...['slug', 'name', 'status', 'version', 'verifyJwt', 'updatedAt'].map(
+                (column) => `functions.columns.${column}`,
+            ),
+            ...['name', 'public', 'updatedAt'].map((column) => `storage.columns.${column}`),
+        ];
+        const missing = [...literal, ...generated].filter((key) => !english.has(key));
+        expect(missing).toEqual([]);
+    });
+});

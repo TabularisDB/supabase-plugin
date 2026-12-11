@@ -1,0 +1,155 @@
+{
+  "title": "Supabase",
+  "manage": "Apri l'area di lavoro Supabase",
+  "loading": "Caricamento…",
+  "refresh": "Aggiorna",
+  "requestFailed": "Richiesta non riuscita",
+  "gridLabel": "Dati Supabase",
+  "openDashboard": "Apri nella dashboard Supabase",
+  "unavailable": "Non disponibile per questo progetto.",
+  "unknownService": "Questo servizio Supabase non è disponibile.",
+  "noConnection": "Apri una connessione Supabase salvata nella barra laterale, poi riapri questa scheda.",
+  "selectedConnection": "Connessione selezionata",
+  "services": {
+    "overview": "Panoramica",
+    "branches": "Branch",
+    "functions": "Edge Functions",
+    "storage": "Storage",
+    "advisors": "Advisor"
+  },
+  "status": {
+    "ACTIVE_HEALTHY": "Attivo",
+    "ACTIVE_UNHEALTHY": "Con problemi",
+    "COMING_UP": "In avvio",
+    "GOING_DOWN": "In arresto",
+    "INACTIVE": "In pausa",
+    "INIT_FAILED": "Creazione non riuscita",
+    "PAUSING": "In pausa a breve",
+    "RESTORING": "In ripristino",
+    "UPGRADING": "In aggiornamento",
+    "UNKNOWN": "Sconosciuto"
+  },
+  "account": {
+    "title": "Collega un account Supabase",
+    "connectSupabase": "Collega Supabase",
+    "description": "Collega il tuo account Supabase, scegli un progetto e importalo come connessione Tabularis.",
+    "manageDescription": "Salva un personal access token del tuo account Supabase. Sostituisce l'eventuale token salvato in precedenza.",
+    "connected": "Account collegato",
+    "disconnect": "Scollega account",
+    "organization": "Organizzazione",
+    "allOrganizations": "Tutte le organizzazioni",
+    "project": "Progetto",
+    "chooseProject": "Scegli un progetto",
+    "loadingProjects": "Caricamento progetti…",
+    "noProjects": "Nessun progetto disponibile. Scegli un'altra organizzazione o controlla i permessi del token.",
+    "paused": "Questo progetto è in pausa. Ripristinalo dalla dashboard Supabase prima di importarlo.",
+    "mode": {
+      "label": "Connessione",
+      "session": "Session pooler",
+      "sessionHint": "Consigliata. Funziona su reti IPv4 e supporta tutte le funzioni dell'editor.",
+      "direct": "Connessione diretta",
+      "directHint": "Richiede connettività IPv6 o l'add-on IPv4.",
+      "unavailable": "Non disponibile per questo progetto"
+    },
+    "password": {
+      "label": "Password del database",
+      "hint": "Supabase non condivide la password del database con le app. Tabularis la verifica e la salva nel portachiavi di sistema.",
+      "reset": "Reimpostala dalla dashboard"
+    },
+    "import": "Importa connessione",
+    "importing": "Verifica della connessione…",
+    "imported": "{{name}} importato",
+    "importedHint": "La connessione è salvata e si apre come qualsiasi altra connessione. I servizi Supabase compaiono nell'Explorer.",
+    "done": "Fine",
+    "token": {
+      "label": "Personal access token",
+      "hint": "Tabularis lo salva nel portachiavi di sistema. Questo pannello non può rileggerlo.",
+      "connect": "Collega account",
+      "create": "Crea un token nella dashboard",
+      "empty": "Incolla un personal access token.",
+      "apiKey": "Sembra una API key di progetto. Usa invece un personal access token (sbp_…) dalle impostazioni dell'account.",
+      "format": "Questo non è un access token valido."
+    }
+  },
+  "connectionSetup": {
+    "title": "Progetto Supabase",
+    "description": "Accedi con un personal access token e importa un progetto. I servizi Supabase del progetto compaiono poi nell'Explorer.",
+    "linkedTitle": "Progetto collegato",
+    "manageHint": "Modifica la password del database e le altre impostazioni nella scheda Generale. Per usare un altro progetto, importalo come nuova connessione.",
+    "replaceToken": "Sostituisci il token dell'account"
+  },
+  "project": {
+    "name": "Progetto",
+    "ref": "Riferimento progetto",
+    "mode": "Connessione",
+    "status": "Stato",
+    "region": "Regione",
+    "postgres": "Postgres",
+    "missingBinding": "Questa connessione non è collegata a un progetto Supabase. Importa di nuovo il progetto dalla finestra di connessione.",
+    "connectAccount": "Collega il tuo account Supabase per gestire i servizi di questo progetto.",
+    "connectAccountAction": "Collega account Supabase"
+  },
+  "overview": {
+    "health": "Stato dei servizi",
+    "healthHint": "Stato in tempo reale fornito da Supabase.",
+    "healthy": "Attivo",
+    "connection": "Questa connessione",
+    "connectionHint": "Letto con le credenziali della connessione salvata.",
+    "database": "Database",
+    "user": "Utente",
+    "server": "Server",
+    "services": {
+      "db": "Database",
+      "pooler": "Connection pooler",
+      "auth": "Auth",
+      "rest": "Data API",
+      "realtime": "Realtime",
+      "storage": "Storage"
+    }
+  },
+  "branches": {
+    "title": "Branch",
+    "hint": "Branch di anteprima e persistenti del progetto. Il branching va attivato nella dashboard.",
+    "empty": "Questo progetto non ha branch.",
+    "columns": {
+      "name": "Nome",
+      "status": "Stato",
+      "isDefault": "Predefinito",
+      "persistent": "Persistente",
+      "gitBranch": "Branch Git",
+      "pullRequest": "Pull request",
+      "updatedAt": "Aggiornato"
+    }
+  },
+  "functions": {
+    "title": "Edge Functions",
+    "hint": "Funzioni distribuite in questo progetto.",
+    "empty": "Nessuna Edge Function distribuita.",
+    "columns": {
+      "slug": "Slug",
+      "name": "Nome",
+      "status": "Stato",
+      "version": "Versione",
+      "verifyJwt": "Verifica JWT",
+      "updatedAt": "Aggiornata"
+    }
+  },
+  "storage": {
+    "title": "Bucket di Storage",
+    "hint": "Bucket del progetto. I bucket pubblici servono i file senza autenticazione.",
+    "empty": "Questo progetto non ha bucket.",
+    "columns": {
+      "name": "Nome",
+      "public": "Pubblico",
+      "updatedAt": "Aggiornato"
+    }
+  },
+  "advisors": {
+    "kind": "Tipo di advisor",
+    "security": "Sicurezza",
+    "performance": "Prestazioni",
+    "hint": "Risultati del linter di database di Supabase.",
+    "empty": "Nessun problema trovato.",
+    "remediation": "Come risolvere"
+  }
+}
