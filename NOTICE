@@ -7,5 +7,6 @@ Tabularis Neon plugin (https://github.com/TabularisDB/neon-plugin), Apache Licen
 certs/supabase-root-2021-ca.crt is the public "Supabase Root 2021 CA" certificate that
 Supabase publishes for verifying TLS connections to its Postgres endpoints.
 
-Supabase names and marks belong to Supabase Inc. This project is not affiliated with
-or endorsed by Supabase Inc.
+Supabase names and marks belong to Supabase Inc. The Supabase mark in assets/ and in
+the plugin UI is used only to identify the integration. This project is not affiliated
+with or endorsed by Supabase Inc.
