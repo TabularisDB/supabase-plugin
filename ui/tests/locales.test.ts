@@ -1,9 +1,10 @@
 import {readFileSync, readdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {describe, expect, it} from 'vitest';
 import {serviceIds} from '../src/services';
 
-const root = new URL('../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../', import.meta.url));
 const locales = Object.fromEntries(
     ['en', 'it'].map((name) => [
         name,
