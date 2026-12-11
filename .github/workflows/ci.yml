@@ -46,14 +46,50 @@ jobs:
           EXPECTED_ARCH: ${{ matrix.arch }}
         run: node -e "const a = require('node:assert/strict'); a.equal(process.platform, process.env.EXPECTED_PLATFORM); a.equal(process.arch, process.env.EXPECTED_ARCH)"
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir ui install --frozen-lockfile --ignore-scripts
       - run: pnpm build
       - run: pnpm test
+      - run: pnpm test:ui
+      - run: pnpm typecheck:ui
       - run: pnpm package
+      - run: pnpm test:package
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: supabase-${{ matrix.platform }}-${{ matrix.arch }}
           path: supabase-*.zip
           if-no-files-found: error
+
+  postgres:
+    name: PostgreSQL and Supabase TLS
+    runs-on: ubuntu-24.04
+    env:
+      SQL_PAGINATION_TEST_URL: postgresql://postgres:supabase-test@127.0.0.1:5432/supabase_test
+      SUPABASE_LIVE_TLS: '1'
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: supabase-test
+          POSTGRES_DB: supabase_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+        with:
+          version: 10.30.3
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm build:runtime
+      # Runs the real-PostgreSQL paging test and a credential-free TLS handshake with a Supabase pooler.
+      - run: pnpm test
 
   checks:
     name: Format, manifest and Markdown
@@ -71,7 +107,7 @@ jobs:
       - name: Validate .tabularium against the live registry schema
         run: npx --yes @tabularium/cli validate .tabularium --registry https://registry.tabularis.dev --kind cloud
       - name: Lint Markdown
-        run: npx --yes markdownlint-cli "**/*.md" --ignore node_modules
+        run: npx --yes markdownlint-cli "**/*.md" --ignore node_modules --ignore ui/node_modules
 
   pr-title:
     name: PR title (Conventional Commits)
@@ -87,7 +123,7 @@ jobs:
   release:
     name: Publish plugin release
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: [native, checks]
+    needs: [native, postgres, checks]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

@@ -1,0 +1,155 @@
+{
+  "title": "Supabase",
+  "manage": "Open Supabase workspace",
+  "loading": "Loading…",
+  "refresh": "Refresh",
+  "requestFailed": "Request failed",
+  "gridLabel": "Supabase data",
+  "openDashboard": "Open in Supabase dashboard",
+  "unavailable": "Not available for this project.",
+  "unknownService": "This Supabase service is unavailable.",
+  "noConnection": "Open a saved Supabase connection in the sidebar, then reopen this tab.",
+  "selectedConnection": "Selected connection",
+  "services": {
+    "overview": "Overview",
+    "branches": "Branches",
+    "functions": "Edge Functions",
+    "storage": "Storage",
+    "advisors": "Advisors"
+  },
+  "status": {
+    "ACTIVE_HEALTHY": "Healthy",
+    "ACTIVE_UNHEALTHY": "Unhealthy",
+    "COMING_UP": "Starting",
+    "GOING_DOWN": "Shutting down",
+    "INACTIVE": "Paused",
+    "INIT_FAILED": "Setup failed",
+    "PAUSING": "Pausing",
+    "RESTORING": "Restoring",
+    "UPGRADING": "Upgrading",
+    "UNKNOWN": "Unknown"
+  },
+  "account": {
+    "title": "Connect a Supabase account",
+    "connectSupabase": "Connect Supabase",
+    "description": "Connect your Supabase account, choose a project and import it as a Tabularis connection.",
+    "manageDescription": "Store a personal access token for your Supabase account. It replaces any token saved before.",
+    "connected": "Account connected",
+    "disconnect": "Disconnect account",
+    "organization": "Organization",
+    "allOrganizations": "All organizations",
+    "project": "Project",
+    "chooseProject": "Choose a project",
+    "loadingProjects": "Loading projects…",
+    "noProjects": "No projects are available. Choose another organization or check the token's permissions.",
+    "paused": "This project is paused. Restore it from the Supabase dashboard before importing it.",
+    "mode": {
+      "label": "Connection",
+      "session": "Session pooler",
+      "sessionHint": "Recommended. Works on IPv4 networks and supports every editor feature.",
+      "direct": "Direct connection",
+      "directHint": "Needs IPv6 connectivity or the IPv4 add-on.",
+      "unavailable": "Not available for this project"
+    },
+    "password": {
+      "label": "Database password",
+      "hint": "Supabase does not share the database password with apps. Tabularis checks it, then stores it in your system keychain.",
+      "reset": "Reset it in the dashboard"
+    },
+    "import": "Import connection",
+    "importing": "Checking the connection…",
+    "imported": "Imported {{name}}",
+    "importedHint": "The connection is saved and opens like any other database connection. Its Supabase services appear in the Explorer.",
+    "done": "Done",
+    "token": {
+      "label": "Personal access token",
+      "hint": "Stored in the system keychain by Tabularis. It cannot be read back by this panel.",
+      "connect": "Connect account",
+      "create": "Create a token in the dashboard",
+      "empty": "Paste a personal access token.",
+      "apiKey": "This looks like a project API key. Use a personal access token (sbp_…) from your account settings instead.",
+      "format": "This is not a valid access token."
+    }
+  },
+  "connectionSetup": {
+    "title": "Supabase project",
+    "description": "Sign in with a personal access token and import a project. Supabase services for the project then appear in the Explorer.",
+    "linkedTitle": "Linked project",
+    "manageHint": "Edit the database password and other connection settings in the General tab. To use another project, import it as a new connection.",
+    "replaceToken": "Replace account token"
+  },
+  "project": {
+    "name": "Project",
+    "ref": "Project reference",
+    "mode": "Connection",
+    "status": "Status",
+    "region": "Region",
+    "postgres": "Postgres",
+    "missingBinding": "This connection is not linked to a Supabase project. Import the project again from the connection dialog.",
+    "connectAccount": "Connect your Supabase account to manage this project's services.",
+    "connectAccountAction": "Connect Supabase account"
+  },
+  "overview": {
+    "health": "Service health",
+    "healthHint": "Live status reported by Supabase.",
+    "healthy": "Healthy",
+    "connection": "This connection",
+    "connectionHint": "Read with the saved connection's own credentials.",
+    "database": "Database",
+    "user": "User",
+    "server": "Server",
+    "services": {
+      "db": "Database",
+      "pooler": "Connection pooler",
+      "auth": "Auth",
+      "rest": "Data API",
+      "realtime": "Realtime",
+      "storage": "Storage"
+    }
+  },
+  "branches": {
+    "title": "Branches",
+    "hint": "Preview and persistent branches of this project. Branching must be enabled in the dashboard.",
+    "empty": "This project has no branches.",
+    "columns": {
+      "name": "Name",
+      "status": "Status",
+      "isDefault": "Default",
+      "persistent": "Persistent",
+      "gitBranch": "Git branch",
+      "pullRequest": "Pull request",
+      "updatedAt": "Updated"
+    }
+  },
+  "functions": {
+    "title": "Edge Functions",
+    "hint": "Functions deployed to this project.",
+    "empty": "No Edge Functions are deployed.",
+    "columns": {
+      "slug": "Slug",
+      "name": "Name",
+      "status": "Status",
+      "version": "Version",
+      "verifyJwt": "Verify JWT",
+      "updatedAt": "Updated"
+    }
+  },
+  "storage": {
+    "title": "Storage buckets",
+    "hint": "Buckets in this project. Public buckets serve files without authentication.",
+    "empty": "This project has no buckets.",
+    "columns": {
+      "name": "Name",
+      "public": "Public",
+      "updatedAt": "Updated"
+    }
+  },
+  "advisors": {
+    "kind": "Advisor type",
+    "security": "Security",
+    "performance": "Performance",
+    "hint": "Findings from the Supabase database linter.",
+    "empty": "No issues found.",
+    "remediation": "How to fix it"
+  }
+}

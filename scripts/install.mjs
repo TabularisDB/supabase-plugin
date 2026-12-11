@@ -31,6 +31,7 @@ const stage = await mkdtemp(join(parent, '.tmp-supabase-'));
 try {
     for (const file of ['dist', 'certs', 'locales', '.tabularium', 'node_modules'])
         await cp(join(source, file), join(stage, file), {recursive: true, verbatimSymlinks: true});
+    await cp(join(source, 'ui', 'dist'), join(stage, 'ui', 'dist'), {recursive: true});
     await writeFile(join(stage, 'package.json'), `${JSON.stringify({type: 'module'})}\n`);
     await writeFile(join(stage, marker), `${source}\n`);
     await rm(target, {recursive: true, force: true});
