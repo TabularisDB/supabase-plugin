@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="96" viewBox="0 0 600 96" role="img" aria-labelledby="title">
+  <title id="title">Supabase cloud workspace</title>
+  <!-- Generic cloud database mark; not a Supabase trademark. -->
+  <g transform="translate(84 20)" fill="none" stroke="#3ECF8E" stroke-width="4" stroke-linecap="round">
+    <ellipse cx="24" cy="10" rx="22" ry="8" fill="#3ECF8E" fill-opacity="0.2"/>
+    <path d="M2 10v36c0 4.4 9.8 8 22 8s22-3.6 22-8V10"/>
+    <path d="M2 28c0 4.4 9.8 8 22 8s22-3.6 22-8"/>
+  </g>
+  <text x="150" y="60" fill="#E6EDF3" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="600">Supabase cloud workspace</text>
+</svg>

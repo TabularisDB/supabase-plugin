@@ -1,0 +1,41 @@
+{
+  "$schema": "https://registry.tabularis.dev/manifest.schema.json?kind=cloud",
+  "id": "supabase",
+  "name": "Supabase",
+  "version": "0.1.0",
+  "description": "Development scaffold for the Supabase cloud workspace: account sign-in, project import and PostgreSQL access are planned.",
+  "category": "database",
+  "kind": "cloud",
+  "tags": ["supabase", "postgresql", "cloud", "serverless", "preview"],
+  "license": "Apache-2.0",
+  "readme": "README.md",
+  "homepage": "https://github.com/TabularisDB/supabase-plugin",
+  "documentation_url": "https://github.com/TabularisDB/supabase-plugin#readme",
+  "support": {
+    "issues_url": "https://github.com/TabularisDB/supabase-plugin/issues"
+  },
+  "icon": "https://raw.githubusercontent.com/TabularisDB/supabase-plugin/main/assets/icon.svg",
+  "color": "#3ECF8E",
+  "min_runtime_version": "0.33.0",
+  "engine": "supabase",
+  "paradigms": ["relational"],
+  "default_port": 5432,
+  "default_username": "postgres",
+  "interpreter": "node",
+  "executable": "dist/driver.js",
+  "capabilities": {
+    "schemas": false,
+    "views": false,
+    "routines": false,
+    "file_based": false,
+    "folder_based": false,
+    "connection_string": false,
+    "alter_primary_key": false,
+    "alter_column": false,
+    "create_foreign_keys": false,
+    "manage_tables": false,
+    "readonly": true,
+    "identifier_quote": "\""
+  },
+  "data_types": []
+}

@@ -1,0 +1,11 @@
+Supabase plugin for Tabularis.
+Copyright TabularisDB contributors.
+
+Parts of the PostgreSQL runtime (query paging and row mutations) are derived from the
+Tabularis Neon plugin (https://github.com/TabularisDB/neon-plugin), Apache License 2.0.
+
+certs/supabase-root-2021-ca.crt is the public "Supabase Root 2021 CA" certificate that
+Supabase publishes for verifying TLS connections to its Postgres endpoints.
+
+Supabase names and marks belong to Supabase Inc. This project is not affiliated with
+or endorsed by Supabase Inc.

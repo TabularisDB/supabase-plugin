@@ -1,0 +1,35 @@
+{
+  "name": "tabularis-supabase-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TabularisDB/supabase-plugin.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "build": "pnpm build:runtime",
+    "build:runtime": "tsc -p tsconfig.json",
+    "start": "node dist/driver.js",
+    "test": "node --test tests/*.test.mjs",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "package": "pnpm build && node scripts/package.mjs",
+    "install:dev": "pnpm build && node scripts/install.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/pg": "^8.23.1",
+    "fflate": "^0.8.3",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  }
+}
