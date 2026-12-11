@@ -26,6 +26,7 @@ A [Supabase](https://supabase.com/) cloud workspace in development for
 ## Table of Contents
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Connection Configuration](#connection-configuration)
 - [Security](#security)
 - [Installation](#installation)
@@ -42,7 +43,7 @@ A [Supabase](https://supabase.com/) cloud workspace in development for
   access token, pick an organization and project, and import it as a Tabularis
   connection without copying connection strings by hand. The password is checked
   before the connection is saved.
-- **PostgreSQL.** Browse schemas, tables, views and routines, run SQL in the editor and
+- **PostgreSQL.** Browse schemas, tables, views, triggers and routines, run SQL in the editor and
   notebooks with server-side paging, edit rows and use Visual EXPLAIN.
 - **Project services in the Explorer.** Each row opens an editor tab:
 
@@ -56,6 +57,20 @@ A [Supabase](https://supabase.com/) cloud workspace in development for
 
   Every tab links to the matching page of the Supabase dashboard. This release only
   reads: it never creates, deploys, pauses or deletes anything.
+
+## Screenshots
+
+Captured in Tabularis against a dedicated demo project with sample data. No real
+customer data or credentials are shown.
+
+![Project import with the Session pooler](screenshots/import.png)
+![Explorer and project overview](screenshots/overview.png)
+![Table data with JSONB](screenshots/data.png)
+![SQL console results](screenshots/query.png)
+![Visual EXPLAIN](screenshots/explain.png)
+![Security advisors](screenshots/advisors.png)
+![Storage buckets](screenshots/storage.png)
+![Edge Functions](screenshots/functions.png)
 
 ## Connection Configuration
 
@@ -118,7 +133,7 @@ that cloud plugins use.
 | Group | Methods |
 | --- | --- |
 | Lifecycle | `initialize`, `ping` |
-| Metadata | `test_connection`, `get_databases`, `get_schemas`, `get_tables`, `get_columns`, `get_indexes`, `get_foreign_keys`, `get_views`, `get_view_definition`, `get_view_columns`, `get_routines`, `get_routine_parameters`, `get_routine_definition`, `get_schema_snapshot`, `get_all_columns_batch`, `get_all_foreign_keys_batch` |
+| Metadata | `test_connection`, `get_databases`, `get_schemas`, `get_tables`, `get_columns`, `get_indexes`, `get_foreign_keys`, `get_views`, `get_view_definition`, `get_view_columns`, `get_routines`, `get_routine_parameters`, `get_routine_definition`, `get_triggers`, `get_trigger_definition`, `get_schema_snapshot`, `get_all_columns_batch`, `get_all_foreign_keys_batch` |
 | Queries and rows | `execute_query` (cursor paging, 10,000-row and 8 MiB limits), `explain_query`, `insert_record`, `update_record`, `delete_record` |
 | Account extension | `account_projects`, `account_project`, `account_import` (host import only), `account_overview`, `account_branches`, `account_functions`, `account_buckets`, `account_advisors` |
 | Connection extension | `supabase_context`, `supabase_status` |

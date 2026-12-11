@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {openUrl, usePluginTranslation} from '@tabularis/plugin-api';
 import {Feedback} from '../components/Feedback';
 import {remediationUrl} from '../utils/links';
+import {codeSegments} from '../utils/text';
 import {PanelSection} from '../components/PanelSection';
 import {RefreshButton} from './RefreshButton';
 import type {Optional, Project} from './types';
@@ -69,7 +70,15 @@ function AdvisorList({project, kind}: {project: Project; kind: Kind}) {
                                 </span>
                                 <strong>{lint.title}</strong>
                             </div>
-                            <p>{lint.detail}</p>
+                            <p>
+                                {codeSegments(lint.detail).map((segment, index) =>
+                                    segment.code ? (
+                                        <code key={index}>{segment.text}</code>
+                                    ) : (
+                                        <span key={index}>{segment.text}</span>
+                                    ),
+                                )}
+                            </p>
                             {url && (
                                 <button
                                     type="button"

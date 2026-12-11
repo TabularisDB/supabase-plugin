@@ -25,6 +25,8 @@ export const databaseMethods = new Set([
     'get_routines',
     'get_routine_parameters',
     'get_routine_definition',
+    'get_triggers',
+    'get_trigger_definition',
     'get_schema_snapshot',
     'get_all_columns_batch',
     'get_all_foreign_keys_batch',
@@ -218,6 +220,33 @@ async function run(client: pg.Client, method: string, args: Params): Promise<unk
                     [schema, text(args.routine_name, 'routine_name')],
                 )
             ).rows;
+        case 'get_triggers':
+            return (
+                await client.query(
+                    `SELECT t.trigger_name AS name, t.event_object_table AS table_name,
+        string_agg(t.event_manipulation, ' OR ' ORDER BY t.event_manipulation) AS event,
+        t.action_timing AS timing, NULL AS definition
+        FROM information_schema.triggers t WHERE t.trigger_schema = $1
+        GROUP BY t.trigger_name, t.event_object_table, t.action_timing ORDER BY t.trigger_name`,
+                    [schema],
+                )
+            ).rows;
+        case 'get_trigger_definition': {
+            const row = (
+                await client.query(
+                    `SELECT pg_get_triggerdef(t.oid, true) AS definition FROM pg_trigger t
+        JOIN pg_class c ON c.oid = t.tgrelid JOIN pg_namespace ns ON ns.oid = c.relnamespace
+        WHERE t.tgname = $1 AND c.relname = $2 AND ns.nspname = $3 AND NOT t.tgisinternal LIMIT 1`,
+                    [
+                        text(args.trigger_name, 'trigger_name'),
+                        text(args.table_name, 'table_name'),
+                        schema,
+                    ],
+                )
+            ).rows[0];
+            if (!row) throw new Error('Trigger not found');
+            return row.definition;
+        }
         case 'get_routine_definition': {
             const rows = (
                 await client.query(

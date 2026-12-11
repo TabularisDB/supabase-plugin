@@ -64,6 +64,7 @@ export const styles = `
 .sb-lint {padding:12px 0;border-bottom:1px solid var(--border-default);font-size:12px}
 .sb-lint-title {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sb-lint p {margin:6px 0 0;color:var(--text-secondary);line-height:1.6;overflow-wrap:anywhere}
+.sb-lint code {font-family:var(--font-mono);font-size:11px;color:var(--text-primary);border:1px solid var(--border-default);border-radius:var(--radius-sm);padding:0 4px}
 .sb-provider-intro {padding:20px 20px 0}
 .sb-provider-intro h3 {display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px}
 @container (max-width:560px) {.sb-columns,.sb-summary {grid-template-columns:minmax(0,1fr)}.sb-meta > div {grid-template-columns:minmax(0,1fr);gap:2px}}

@@ -411,3 +411,61 @@ test(
         }
     },
 );
+
+test(
+    'real PostgreSQL lists triggers and returns their definitions',
+    {skip: !process.env.SQL_PAGINATION_TEST_URL},
+    async () => {
+        const OriginalClient = pg.Client;
+        const url = process.env.SQL_PAGINATION_TEST_URL;
+        const admin = new OriginalClient({connectionString: url});
+        await admin.connect();
+        // database() always uses TLS; route its client to the local test server instead.
+        pg.Client = class extends OriginalClient {
+            constructor() {
+                super({connectionString: url});
+            }
+        };
+        try {
+            await admin.query(`DROP SCHEMA IF EXISTS trigger_test CASCADE;
+                CREATE SCHEMA trigger_test;
+                CREATE TABLE trigger_test.items (id int PRIMARY KEY, updated_at timestamptz);
+                CREATE FUNCTION trigger_test.touch() RETURNS trigger LANGUAGE plpgsql AS
+                    $$BEGIN NEW.updated_at := now(); RETURN NEW; END$$;
+                CREATE TRIGGER items_touch BEFORE INSERT OR UPDATE ON trigger_test.items
+                    FOR EACH ROW EXECUTE FUNCTION trigger_test.touch();`);
+            const params = {host: 'db.invalid', username: 'u', password: 'p', database: 'd'};
+            assert.deepEqual(await database('get_triggers', {params, schema: 'trigger_test'}), [
+                {
+                    name: 'items_touch',
+                    table_name: 'items',
+                    event: 'INSERT OR UPDATE',
+                    timing: 'BEFORE',
+                    definition: null,
+                },
+            ]);
+            assert.match(
+                await database('get_trigger_definition', {
+                    params,
+                    schema: 'trigger_test',
+                    trigger_name: 'items_touch',
+                    table_name: 'items',
+                }),
+                /^CREATE TRIGGER items_touch BEFORE INSERT OR UPDATE ON trigger_test\.items/,
+            );
+            await assert.rejects(
+                database('get_trigger_definition', {
+                    params,
+                    schema: 'trigger_test',
+                    trigger_name: 'missing',
+                    table_name: 'items',
+                }),
+                /Trigger not found/,
+            );
+        } finally {
+            pg.Client = OriginalClient;
+            await admin.query('DROP SCHEMA IF EXISTS trigger_test CASCADE');
+            await admin.end();
+        }
+    },
+);

@@ -4,6 +4,7 @@ import {dashboardUrl} from '../src/utils/dashboard';
 import {objectRows} from '../src/utils/data';
 import {remediationUrl} from '../src/utils/links';
 import {statusTone} from '../src/utils/status';
+import {codeSegments} from '../src/utils/text';
 import {tokenProblem} from '../src/utils/token';
 
 const ref = 'abcdefghijklmnopqrst';
@@ -86,5 +87,19 @@ describe('data helpers', () => {
         expect(statusTone('ACTIVE_HEALTHY')).toBe('ok');
         expect(statusTone('INACTIVE')).toBe('warning');
         expect(statusTone('INIT_FAILED')).toBe('error');
+    });
+});
+
+describe('linter text', () => {
+    it('marks backtick-quoted names as code', () => {
+        expect(codeSegments('Table `public.orders` has RLS disabled')).toEqual([
+            {text: 'Table ', code: false},
+            {text: 'public.orders', code: true},
+            {text: ' has RLS disabled', code: false},
+        ]);
+    });
+    it('keeps text with an unmatched backtick as plain text', () => {
+        expect(codeSegments('a ` b')).toEqual([{text: 'a ` b', code: false}]);
+        expect(codeSegments('plain')).toEqual([{text: 'plain', code: false}]);
     });
 });

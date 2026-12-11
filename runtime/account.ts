@@ -228,10 +228,11 @@ export async function account(
                 : await optional(() =>
                       client.get<
                           {name: string; healthy: boolean; status: string; error?: string}[]
-                      >(`/v1/projects/${ref}/health`, {
-                          services: healthServices.join(','),
-                          timeout_ms: '4000',
-                      }),
+                      >(
+                          // timeout_ms is not sent: the API rejects it as a query string.
+                          `/v1/projects/${ref}/health`,
+                          {services: healthServices.join(',')},
+                      ),
                   );
             return {
                 project: summary(value),
@@ -358,7 +359,8 @@ export async function account(
                     title: lint.title,
                     level: lint.level,
                     categories: lint.categories,
-                    detail: lint.detail,
+                    // The linter escapes the backticks around object names.
+                    detail: lint.detail.replace(/\\`/g, '`'),
                     remediation: lint.remediation,
                 })),
             };

@@ -22,7 +22,49 @@
   "support": {
     "issues_url": "https://github.com/TabularisDB/supabase-plugin/issues"
   },
-  "icon": "https://raw.githubusercontent.com/TabularisDB/supabase-plugin/main/assets/icon.svg",
+  "icon": "https://raw.githubusercontent.com/TabularisDB/supabase-plugin/v0.1.0/assets/icon.svg",
+  "screenshots": [
+    {
+      "url": "screenshots/import.png",
+      "caption": "Import a project: pick it from your Supabase account, choose the Session pooler or a direct connection, and Tabularis checks the password before saving.",
+      "alt": "Supabase project import with Session pooler and direct connection options"
+    },
+    {
+      "url": "screenshots/overview.png",
+      "caption": "Project overview in the native Explorer: live service health and the details of the saved connection.",
+      "alt": "Supabase services in the Explorer and the project overview tab"
+    },
+    {
+      "url": "screenshots/data.png",
+      "caption": "Tables, views, triggers and routines in the native Explorer, with paged and editable rows, JSONB included.",
+      "alt": "Products table with JSONB attributes in the data grid"
+    },
+    {
+      "url": "screenshots/query.png",
+      "caption": "SQL console against the Session pooler, with cursor-paged results.",
+      "alt": "SQL query on the order_totals view with grouped results"
+    },
+    {
+      "url": "screenshots/explain.png",
+      "caption": "Visual EXPLAIN ANALYZE for a PostgreSQL query plan.",
+      "alt": "Visual EXPLAIN diagram with per-node timings"
+    },
+    {
+      "url": "screenshots/advisors.png",
+      "caption": "Security and performance findings from the Supabase database linter, with remediation links.",
+      "alt": "Supabase security advisors list"
+    },
+    {
+      "url": "screenshots/storage.png",
+      "caption": "Storage buckets of the project, read-only.",
+      "alt": "Public and private Storage buckets"
+    },
+    {
+      "url": "screenshots/functions.png",
+      "caption": "Edge Functions deployed to the project, read-only.",
+      "alt": "Deployed Edge Function with status and version"
+    }
+  ],
   "color": "#3ECF8E",
   "min_runtime_version": "0.33.0",
   "engine": "supabase",
@@ -37,6 +79,7 @@
     "schemas": true,
     "views": true,
     "routines": true,
+    "triggers": true,
     "file_based": false,
     "folder_based": false,
     "connection_string": false,

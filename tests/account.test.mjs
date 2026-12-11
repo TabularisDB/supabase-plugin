@@ -253,7 +253,7 @@ test('optional services report unavailability instead of failing the workspace',
                     facing: 'EXTERNAL',
                     categories: ['SECURITY'],
                     description: 'd',
-                    detail: 'Table public.orders has RLS disabled',
+                    detail: 'Table \\`public.orders\\` has RLS disabled',
                     remediation: 'https://supabase.com/docs/guides/database/database-linter',
                     cache_key: 'rls_disabled_in_public_public_orders',
                 },
@@ -268,6 +268,7 @@ test('optional services report unavailability instead of failing the workspace',
         calls.find((call) => call.path.endsWith('/health')).search,
         /services=db%2Cpooler/,
     );
+    assert.doesNotMatch(calls.find((call) => call.path.endsWith('/health')).search, /timeout_ms/);
     const branches = await account('account_branches', {projectRef: ref}, token, fetcher);
     assert.equal(branches.available, false);
     const functions = await account('account_functions', {projectRef: ref}, token, fetcher);
@@ -281,6 +282,7 @@ test('optional services report unavailability instead of failing the workspace',
         fetcher,
     );
     assert.equal(security.lints[0].level, 'ERROR');
+    assert.equal(security.lints[0].detail, 'Table `public.orders` has RLS disabled');
     const performance = await account(
         'account_advisors',
         {projectRef: ref, kind: 'performance'},
